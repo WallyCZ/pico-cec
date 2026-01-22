@@ -82,18 +82,19 @@ void tud_resume_cb(void) {}
 // USB HID
 //--------------------------------------------------------------------+
 
-static void send_hid_report(uint8_t key) {
+static void send_hid_report(uint16_t key) {
   // skip if hid is not ready yet
   if (!tud_hid_ready())
     return;
 
   uint8_t keycode[6] = {0};
-  keycode[0] = key;
+  keycode[0] = key & 0xFF;               // key code
+  uint8_t modifier = (key >> 8) & 0xFF;  //
 
   if (key == HID_KEY_NONE) {
     tud_hid_keyboard_report(REPORT_ID_KEYBOARD, key, NULL);
   } else {
-    tud_hid_keyboard_report(REPORT_ID_KEYBOARD, 0, keycode);
+    tud_hid_keyboard_report(REPORT_ID_KEYBOARD, modifier, keycode);
   }
 }
 
@@ -102,7 +103,7 @@ void hid_task(void *param) {
 
   while (1) {
     // Poll every 100ms
-    uint8_t key = HID_KEY_NONE;
+    uint16_t key = HID_KEY_NONE;
     BaseType_t r = xQueueReceive(*q, &key, pdMS_TO_TICKS(100));
     if (r == pdTRUE) {
       // Remote wakeup
