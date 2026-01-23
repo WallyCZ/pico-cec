@@ -76,7 +76,6 @@ static const hid_key_combo_t default_kodi_user_keymap[UINT8_MAX] = {
     [CEC_USER_F2_RED] = {0, HID_KEY_H},
     [CEC_USER_F3_GREEN] = {KEYBOARD_MODIFIER_LEFTCTRL, HID_KEY_E},
     [CEC_USER_F4_YELLOW] = {KEYBOARD_MODIFIER_LEFTCTRL, HID_KEY_M},
-    {0, 0},
 };
 
 /**
@@ -107,7 +106,6 @@ static const hid_key_combo_t default_mister_user_keymap[UINT8_MAX] = {
     [CEC_USER_REWIND] = {0, HID_KEY_F12},
     [CEC_USER_FAST_FWD] = {0, HID_KEY_F12},
     [CEC_USER_SUB_PICTURE] = {0, HID_KEY_L},
-    {0, 0},
 };
 
 void cec_config_set_default(cec_config_t *config) {

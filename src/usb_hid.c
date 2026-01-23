@@ -92,7 +92,7 @@ static void send_hid_report(uint16_t key) {
   uint8_t modifier = (key >> 8) & 0xFF;  //
 
   if (key == HID_KEY_NONE) {
-    tud_hid_keyboard_report(REPORT_ID_KEYBOARD, key, NULL);
+    tud_hid_keyboard_report(REPORT_ID_KEYBOARD, 0, NULL);
   } else {
     tud_hid_keyboard_report(REPORT_ID_KEYBOARD, modifier, keycode);
   }
