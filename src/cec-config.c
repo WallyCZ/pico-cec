@@ -37,65 +37,76 @@ static const uint8_t default_logical_addr = 0x0f;
 static const uint8_t default_device_type = CEC_CONFIG_DEVICE_TYPE_PLAYBACK;
 
 /**
+ * HID key combo structure.
+ */
+typedef struct {
+  uint8_t modifier;  // HID modifier bits: Ctrl, Shift, Alt, GUI
+  uint8_t key;       // The key code
+} hid_key_combo_t;
+
+/**
  * Default (Kodi) key mapping from CEC user control to HID keyboard entry.
  */
-static const uint8_t default_kodi_user_keymap[UINT8_MAX] = {
-    [CEC_USER_SELECT] = HID_KEY_ENTER,
-    [CEC_USER_UP] = HID_KEY_ARROW_UP,
-    [CEC_USER_DOWN] = HID_KEY_ARROW_DOWN,
-    [CEC_USER_LEFT] = HID_KEY_ARROW_LEFT,
-    [CEC_USER_RIGHT] = HID_KEY_ARROW_RIGHT,
-    [CEC_USER_OPTIONS] = HID_KEY_C,
-    [CEC_USER_EXIT] = HID_KEY_BACKSPACE,
-    [CEC_USER_0] = HID_KEY_0,
-    [CEC_USER_1] = HID_KEY_1,
-    [CEC_USER_2] = HID_KEY_2,
-    [CEC_USER_3] = HID_KEY_3,
-    [CEC_USER_4] = HID_KEY_4,
-    [CEC_USER_5] = HID_KEY_5,
-    [CEC_USER_6] = HID_KEY_6,
-    [CEC_USER_7] = HID_KEY_7,
-    [CEC_USER_8] = HID_KEY_8,
-    [CEC_USER_9] = HID_KEY_9,
-    [CEC_USER_DISPLAY_INFO] = HID_KEY_I,
-    [CEC_USER_PLAY] = HID_KEY_P,
-    [CEC_USER_STOP] = HID_KEY_X,
-    [CEC_USER_PAUSE] = HID_KEY_SPACE,
-    [CEC_USER_REWIND] = HID_KEY_R,
-    [CEC_USER_FAST_FWD] = HID_KEY_F,
-    [CEC_USER_SUB_PICTURE] = HID_KEY_L,
-    0x00,
+static const hid_key_combo_t default_kodi_user_keymap[UINT8_MAX] = {
+    [CEC_USER_SELECT] = {0, HID_KEY_ENTER},
+    [CEC_USER_UP] = {0, HID_KEY_ARROW_UP},
+    [CEC_USER_DOWN] = {0, HID_KEY_ARROW_DOWN},
+    [CEC_USER_LEFT] = {0, HID_KEY_ARROW_LEFT},
+    [CEC_USER_RIGHT] = {0, HID_KEY_ARROW_RIGHT},
+    [CEC_USER_SETUP_MENU] = {0, HID_KEY_C},
+    [CEC_USER_EXIT] = {0, HID_KEY_BACKSPACE},
+    [CEC_USER_0] = {0, HID_KEY_0},
+    [CEC_USER_1] = {0, HID_KEY_1},
+    [CEC_USER_2] = {0, HID_KEY_2},
+    [CEC_USER_3] = {0, HID_KEY_3},
+    [CEC_USER_4] = {0, HID_KEY_4},
+    [CEC_USER_5] = {0, HID_KEY_5},
+    [CEC_USER_6] = {0, HID_KEY_6},
+    [CEC_USER_7] = {0, HID_KEY_7},
+    [CEC_USER_8] = {0, HID_KEY_8},
+    [CEC_USER_9] = {0, HID_KEY_9},
+    [CEC_USER_DISPLAY_INFO] = {0, HID_KEY_I},
+    [CEC_USER_PLAY] = {0, HID_KEY_P},
+    [CEC_USER_STOP] = {0, HID_KEY_X},
+    [CEC_USER_PAUSE] = {0, HID_KEY_SPACE},
+    [CEC_USER_REWIND] = {0, HID_KEY_R},
+    [CEC_USER_FAST_FWD] = {0, HID_KEY_F},
+    [CEC_USER_SUB_PICTURE] = {0, HID_KEY_L},
+    [CEC_USER_F1_BLUE] = {KEYBOARD_MODIFIER_LEFTCTRL, HID_KEY_I},
+    [CEC_USER_F2_RED] = {0, HID_KEY_H},
+    [CEC_USER_F3_GREEN] = {KEYBOARD_MODIFIER_LEFTCTRL, HID_KEY_E},
+    [CEC_USER_F4_YELLOW] = {KEYBOARD_MODIFIER_LEFTCTRL, HID_KEY_M},
 };
 
 /**
  * Key mapping for MiSTer integration, from LaserBearIndustries.
  */
-static const uint8_t default_mister_user_keymap[UINT8_MAX] = {
-    [CEC_USER_SELECT] = HID_KEY_ENTER,
-    [CEC_USER_UP] = HID_KEY_ARROW_UP,
-    [CEC_USER_DOWN] = HID_KEY_ARROW_DOWN,
-    [CEC_USER_LEFT] = HID_KEY_ARROW_LEFT,
-    [CEC_USER_RIGHT] = HID_KEY_ARROW_RIGHT,
-    [CEC_USER_OPTIONS] = HID_KEY_F12,
-    [CEC_USER_EXIT] = HID_KEY_F12,
-    [CEC_USER_0] = HID_KEY_0,
-    [CEC_USER_1] = HID_KEY_1,
-    [CEC_USER_2] = HID_KEY_2,
-    [CEC_USER_3] = HID_KEY_3,
-    [CEC_USER_4] = HID_KEY_4,
-    [CEC_USER_5] = HID_KEY_5,
-    [CEC_USER_6] = HID_KEY_6,
-    [CEC_USER_7] = HID_KEY_7,
-    [CEC_USER_8] = HID_KEY_8,
-    [CEC_USER_9] = HID_KEY_9,
-    [CEC_USER_DISPLAY_INFO] = HID_KEY_I,
-    [CEC_USER_PLAY] = HID_KEY_F12,
-    [CEC_USER_STOP] = HID_KEY_F12,
-    [CEC_USER_PAUSE] = HID_KEY_F12,
-    [CEC_USER_REWIND] = HID_KEY_F12,
-    [CEC_USER_FAST_FWD] = HID_KEY_F12,
-    [CEC_USER_SUB_PICTURE] = HID_KEY_L,
-    0x00};
+static const hid_key_combo_t default_mister_user_keymap[UINT8_MAX] = {
+    [CEC_USER_SELECT] = {0, HID_KEY_ENTER},
+    [CEC_USER_UP] = {0, HID_KEY_ARROW_UP},
+    [CEC_USER_DOWN] = {0, HID_KEY_ARROW_DOWN},
+    [CEC_USER_LEFT] = {0, HID_KEY_ARROW_LEFT},
+    [CEC_USER_RIGHT] = {0, HID_KEY_ARROW_RIGHT},
+    [CEC_USER_SETUP_MENU] = {0, HID_KEY_F12},
+    [CEC_USER_EXIT] = {0, HID_KEY_F12},
+    [CEC_USER_0] = {0, HID_KEY_0},
+    [CEC_USER_1] = {0, HID_KEY_1},
+    [CEC_USER_2] = {0, HID_KEY_2},
+    [CEC_USER_3] = {0, HID_KEY_3},
+    [CEC_USER_4] = {0, HID_KEY_4},
+    [CEC_USER_5] = {0, HID_KEY_5},
+    [CEC_USER_6] = {0, HID_KEY_6},
+    [CEC_USER_7] = {0, HID_KEY_7},
+    [CEC_USER_8] = {0, HID_KEY_8},
+    [CEC_USER_9] = {0, HID_KEY_9},
+    [CEC_USER_DISPLAY_INFO] = {0, HID_KEY_I},
+    [CEC_USER_PLAY] = {0, HID_KEY_F12},
+    [CEC_USER_STOP] = {0, HID_KEY_F12},
+    [CEC_USER_PAUSE] = {0, HID_KEY_F12},
+    [CEC_USER_REWIND] = {0, HID_KEY_F12},
+    [CEC_USER_FAST_FWD] = {0, HID_KEY_F12},
+    [CEC_USER_SUB_PICTURE] = {0, HID_KEY_L},
+};
 
 void cec_config_set_default(cec_config_t *config) {
   if (config == NULL) {
@@ -119,7 +130,7 @@ void cec_config_set_keymap(cec_config_t *config) {
     return;
   }
 
-  const uint8_t *default_keymap = NULL;
+  const hid_key_combo_t *default_keymap = NULL;
 
   switch (config->keymap_type) {
     case CEC_CONFIG_KEYMAP_CUSTOM:
@@ -136,7 +147,7 @@ void cec_config_set_keymap(cec_config_t *config) {
 
   // set only the keys, keynames are finalised in cec_config_complete()
   for (unsigned int i = 0; i < UINT8_MAX; i++) {
-    config->keymap[i].key = default_keymap[i];
+    config->keymap[i].key = default_keymap[i].key | (default_keymap[i].modifier << 8);
   }
 }
 

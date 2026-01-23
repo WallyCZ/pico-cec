@@ -204,7 +204,7 @@ void cec_task(void *param) {
     uint8_t pld[16] = {0x0};
     uint8_t pldcnt;
     uint8_t initiator, destination;
-    uint8_t key = HID_KEY_NONE;
+    uint16_t key = HID_KEY_NONE;
     uint8_t no_active = 0;
 
     pldcnt = cec_frame_recv(pld, laddr);

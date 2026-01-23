@@ -17,7 +17,7 @@
 
 int main() {
   static StaticQueue_t xCECQueue;
-  static uint8_t storageCECQueue[CEC_QUEUE_LENGTH * sizeof(uint8_t)];
+  static uint8_t storageCECQueue[CEC_QUEUE_LENGTH * sizeof(uint16_t)];
 
   static StackType_t stackLED[LED_STACK_SIZE];
   static StackType_t stackCEC[CEC_STACK_SIZE];
@@ -44,7 +44,7 @@ int main() {
 
   // HID key queue
   QueueHandle_t cec_q;
-  cec_q = xQueueCreateStatic(CEC_QUEUE_LENGTH, sizeof(uint8_t), &storageCECQueue[0], &xCECQueue);
+  cec_q = xQueueCreateStatic(CEC_QUEUE_LENGTH, sizeof(uint16_t), &storageCECQueue[0], &xCECQueue);
 
   xBlinkTask = xTaskCreateStatic(blink_task, LED_TASK_NAME, LED_STACK_SIZE, NULL, LED_PRIORITY,
                                  &stackLED[0], &xLEDTCB);

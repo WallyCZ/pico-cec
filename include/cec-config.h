@@ -5,7 +5,7 @@
 
 typedef struct {
   const char *name;
-  uint8_t key;
+  uint16_t key;
 } command_t;
 
 typedef enum {
